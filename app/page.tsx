@@ -3,6 +3,8 @@
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
+import { Navbar } from "@/components/navbar"
+import { Footer } from "@/components/footer"
 import {
   Search,
   FileText,
@@ -24,8 +26,9 @@ import {
   MessageCircle,
   Mic,
   AlertTriangle,
-  Phone,
-  Mail,
+  ChevronLeft,
+  ChevronRight,
+  DollarSign,
 } from "lucide-react"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { useEffect, useRef, useState } from "react"
@@ -45,6 +48,7 @@ function CivicLogo() {
 export default function HomePage() {
   const [isSearchFocused, setIsSearchFocused] = useState(false)
   const [searchValue, setSearchValue] = useState("")
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const carouselRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -81,15 +85,8 @@ export default function HomePage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <nav className="sticky top-0 z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 py-4 shadow-sm">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <CivicLogo />
-          <Button variant="ghost" size="sm" className="text-[#006C70] hover:bg-[#006C70]/10">
-            Menu
-          </Button>
-        </div>
-      </nav>
+    <div className="min-h-screen flex flex-col bg-[#F8FAF9]">
+      <Navbar />
 
       <section className="relative overflow-hidden bg-gradient-to-br from-[#006C70] via-[#009879] to-[#E6B325] animate-gradient-slow">
         <div className="absolute inset-0 african-pattern-dots text-white pointer-events-none" />
@@ -118,7 +115,7 @@ export default function HomePage() {
                 />
                 <Input
                   type="search"
-                  placeholder="Search for a service… (e.g., Passport, NCRA, Birth Certificate)"
+                  placeholder="Search for a service… (e.g., Passport, NCRA, Driver's License)"
                   value={searchValue}
                   onChange={(e) => setSearchValue(e.target.value)}
                   onFocus={() => setIsSearchFocused(true)}
@@ -145,6 +142,63 @@ export default function HomePage() {
       </section>
 
       <main className="flex-1">
+        <section className="observe-section px-4 py-16 md:py-20 bg-slate-50 opacity-0 translate-y-8 transition-all duration-700 ease-motion">
+          <div className="max-w-6xl mx-auto">
+            <h2 className="text-3xl md:text-4xl font-extrabold text-center mb-8 text-[#006C70] text-balance">
+              Most Requested Services
+            </h2>
+
+            <div className="relative group">
+              <button
+                onClick={() => scrollCarousel("left")}
+                className="hidden md:flex absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 z-10 p-3 bg-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110 opacity-0 group-hover:opacity-100"
+                aria-label="Scroll left"
+              >
+                <ChevronLeft className="h-6 w-6 text-[#006C70]" />
+              </button>
+
+              <div
+                ref={carouselRef}
+                className="flex gap-4 overflow-x-auto scrollbar-hide scroll-smooth snap-x snap-mandatory pb-4"
+              >
+                {[
+                  { icon: FileText, title: "Passport Services", color: "#006C70" },
+                  { icon: CreditCard, title: "National ID (NCRA)", color: "#009879" },
+                  { icon: Car, title: "Driver's License", color: "#006C70" },
+                  { icon: Building2, title: "Business Registration", color: "#E6B325" },
+                  { icon: Calculator, title: "Tax ID (NRA)", color: "#009879" },
+                  { icon: GraduationCap, title: "School Services", color: "#006C70" },
+                  { icon: DollarSign, title: "Land Registry", color: "#E6B325" },
+                  { icon: FileCheck, title: "Marriage Certificate", color: "#009879" },
+                ].map((service, i) => (
+                  <Card
+                    key={i}
+                    className="group min-w-[260px] hover:shadow-lift hover:scale-[1.03] transition-all duration-300 ease-motion cursor-pointer rounded-xl border-2 border-transparent hover:border-[#006C70]/20 snap-start bg-white"
+                  >
+                    <CardContent className="p-6 flex flex-col items-center text-center">
+                      <div
+                        className="p-4 rounded-xl mb-4 group-hover:rotate-3 transition-all duration-300 ease-motion shadow-md"
+                        style={{ backgroundColor: service.color }}
+                      >
+                        <service.icon className="h-8 w-8 text-white" />
+                      </div>
+                      <h3 className="font-extrabold text-base text-balance">{service.title}</h3>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+
+              <button
+                onClick={() => scrollCarousel("right")}
+                className="hidden md:flex absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 z-10 p-3 bg-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110 opacity-0 group-hover:opacity-100"
+                aria-label="Scroll right"
+              >
+                <ChevronRight className="h-6 w-6 text-[#006C70]" />
+              </button>
+            </div>
+          </div>
+        </section>
+
         <section className="observe-section px-4 py-16 md:py-20 opacity-0 translate-y-8 transition-all duration-700 ease-motion">
           <div className="max-w-6xl mx-auto">
             <h2 className="text-3xl md:text-4xl font-extrabold text-center mb-12 text-[#006C70] text-balance">
@@ -155,20 +209,20 @@ export default function HomePage() {
                 {
                   icon: FileText,
                   title: "Passport Services",
-                  desc: "Apply, renew, or track your passport",
+                  desc: "Apply, renew, or track your passport application",
                   color: "#006C70",
                 },
                 {
                   icon: CreditCard,
                   title: "NCRA / Birth Certificate",
-                  desc: "Register births and get certificates",
+                  desc: "Register births and obtain official certificates",
                   color: "#009879",
                 },
-                { icon: Car, title: "Driver's License", desc: "New license or renewal", color: "#006C70" },
+                { icon: Car, title: "Driver's License", desc: "New license application or renewal", color: "#006C70" },
                 {
                   icon: Building2,
                   title: "Business Registration",
-                  desc: "Register and formalize your business",
+                  desc: "Register and formalize your business entity",
                   color: "#E6B325",
                 },
                 {
@@ -180,7 +234,7 @@ export default function HomePage() {
                 {
                   icon: GraduationCap,
                   title: "School/College Services",
-                  desc: "Transcripts and certifications",
+                  desc: "Transcripts and educational certifications",
                   color: "#006C70",
                 },
               ].map((service, i) => (
@@ -193,18 +247,47 @@ export default function HomePage() {
                       className="absolute inset-0 african-pattern pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                       style={{ color: service.color }}
                     />
-                    <div
-                      className="p-4 rounded-xl mb-4 group-hover:rotate-3 transition-all duration-300 ease-motion shadow-md inline-block"
-                      style={{ backgroundColor: service.color }}
-                    >
-                      <service.icon className="h-8 w-8 text-white" />
+                    <div className="relative">
+                      <div className="flex items-center justify-between mb-4">
+                        <div
+                          className="p-4 rounded-xl group-hover:rotate-3 transition-all duration-300 ease-motion shadow-md"
+                          style={{ backgroundColor: service.color }}
+                        >
+                          <service.icon className="h-8 w-8 text-white" />
+                        </div>
+                        <CheckCircle2 className="h-5 w-5 text-[#009879]" title="Verified" />
+                      </div>
+                      <h3 className="font-extrabold text-lg mb-2 text-balance">{service.title}</h3>
+                      <p className="text-sm text-slate-600 font-medium">{service.desc}</p>
                     </div>
-                    <h3 className="font-extrabold text-lg mb-2 text-balance">{service.title}</h3>
-                    <p className="text-sm text-slate-600 dark:text-slate-400 font-medium">{service.desc}</p>
                   </CardContent>
                 </Card>
               ))}
             </div>
+          </div>
+        </section>
+
+        <section className="observe-section px-4 py-16 md:py-20 bg-gradient-to-r from-[#E6B325] to-[#d4a020] opacity-0 translate-y-8 transition-all duration-700 ease-motion">
+          <div className="max-w-4xl mx-auto">
+            <Card className="border-0 bg-white/95 backdrop-blur rounded-2xl shadow-2xl overflow-hidden hover:scale-[1.02] transition-all duration-300">
+              <CardContent className="p-8 md:p-12 text-center relative">
+                <div className="absolute inset-0 african-pattern text-[#E6B325] pointer-events-none opacity-5" />
+                <div className="flex justify-center mb-6">
+                  <div className="relative">
+                    <div className="absolute inset-0 bg-[#E6B325] rounded-full blur-xl opacity-40 animate-pulse-slow" />
+                    <div className="relative bg-gradient-to-br from-[#E6B325] to-[#d4a020] p-5 rounded-full shadow-lg">
+                      <ShieldCheck className="h-10 w-10 text-white" />
+                    </div>
+                  </div>
+                </div>
+                <h2 className="text-3xl md:text-4xl font-extrabold mb-4 text-[#006C70] text-balance">
+                  Avoid Middlemen
+                </h2>
+                <p className="text-lg text-slate-700 font-medium text-pretty max-w-2xl mx-auto">
+                  See Official Fees — Avoid illegal charges and unnecessary intermediaries
+                </p>
+              </CardContent>
+            </Card>
           </div>
         </section>
 
@@ -245,6 +328,64 @@ export default function HomePage() {
                 </Card>
               ))}
             </div>
+          </div>
+        </section>
+
+        <section className="observe-section px-4 py-16 md:py-20 bg-slate-50 opacity-0 translate-y-8 transition-all duration-700 ease-motion">
+          <div className="max-w-4xl mx-auto">
+            <Card className="rounded-2xl shadow-xl border-2 border-slate-200 overflow-hidden bg-white">
+              <CardContent className="p-8 md:p-12 relative">
+                <div className="absolute top-0 right-0 w-40 h-40 african-pattern-dots text-[#006C70] pointer-events-none" />
+                <div className="flex justify-center mb-6">
+                  <div className="relative">
+                    <div className="absolute inset-0 bg-[#006C70] rounded-full blur-xl opacity-30 animate-pulse-slow" />
+                    <div className="relative bg-gradient-to-br from-[#006C70] to-[#009879] p-4 rounded-full shadow-lg">
+                      <Users className="h-10 w-10 text-white" />
+                    </div>
+                  </div>
+                </div>
+                <h2 className="text-3xl md:text-4xl font-extrabold mb-4 text-center text-[#006C70] text-balance">
+                  Find Your Representative
+                </h2>
+                <p className="text-slate-600 mb-8 text-center font-medium text-pretty">
+                  Locate your MP, Councilor, and their contact information
+                </p>
+
+                <div className="space-y-4 max-w-md mx-auto mb-8">
+                  <Select>
+                    <SelectTrigger className="rounded-xl py-6 border-2 hover:border-[#006C70] transition-all duration-300 ease-motion hover:shadow-md font-medium">
+                      <SelectValue placeholder="Select District" />
+                    </SelectTrigger>
+                    <SelectContent className="animate-dropdown">
+                      <SelectItem value="western">Western Area</SelectItem>
+                      <SelectItem value="eastern">Eastern Province</SelectItem>
+                      <SelectItem value="northern">Northern Province</SelectItem>
+                      <SelectItem value="southern">Southern Province</SelectItem>
+                    </SelectContent>
+                  </Select>
+
+                  <Select>
+                    <SelectTrigger className="rounded-xl py-6 border-2 hover:border-[#006C70] transition-all duration-300 ease-motion hover:shadow-md font-medium">
+                      <SelectValue placeholder="Select Constituency" />
+                    </SelectTrigger>
+                    <SelectContent className="animate-dropdown">
+                      <SelectItem value="const1">Constituency 001</SelectItem>
+                      <SelectItem value="const2">Constituency 002</SelectItem>
+                      <SelectItem value="const3">Constituency 003</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                <div className="text-center">
+                  <Button
+                    size="lg"
+                    className="group rounded-xl px-10 py-6 bg-gradient-to-r from-[#006C70] to-[#009879] hover:shadow-2xl transition-all duration-300 ease-motion hover:scale-105 active:scale-95 text-white font-extrabold"
+                  >
+                    Open Full Finder
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
           </div>
         </section>
 
@@ -317,6 +458,56 @@ export default function HomePage() {
           </div>
         </section>
 
+        <section className="observe-section px-4 py-16 md:py-20 opacity-0 translate-y-8 transition-all duration-700 ease-motion">
+          <div className="max-w-6xl mx-auto">
+            <h2 className="text-3xl md:text-4xl font-extrabold text-center mb-4 text-[#006C70] text-balance">
+              Locate Approved Government Offices Near You
+            </h2>
+            <p className="text-center text-slate-600 font-medium mb-12 text-pretty">
+              Find official locations for passports, licenses, and more
+            </p>
+
+            <Card className="rounded-2xl overflow-hidden shadow-xl border-2 border-slate-200 hover:shadow-2xl transition-all duration-300">
+              <CardContent className="p-0 relative">
+                <div className="relative h-[400px] md:h-[500px] bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center">
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="text-center">
+                      <MapPin className="h-16 w-16 text-[#006C70] mx-auto mb-4 animate-bounce-subtle" />
+                      <p className="text-lg font-extrabold text-[#006C70]">Interactive Map Coming Soon</p>
+                      <p className="text-sm text-slate-600 font-medium mt-2">View all government office locations</p>
+                    </div>
+                  </div>
+
+                  <div className="absolute top-20 left-1/4">
+                    <div className="relative">
+                      <div className="absolute inset-0 bg-[#E6B325] rounded-full blur-lg opacity-40 animate-ping-slow" />
+                      <MapPin className="h-8 w-8 text-[#E6B325] relative z-10" />
+                    </div>
+                  </div>
+                  <div className="absolute bottom-32 right-1/3">
+                    <div className="relative">
+                      <div
+                        className="absolute inset-0 bg-[#009879] rounded-full blur-lg opacity-40 animate-ping-slow"
+                        style={{ animationDelay: "1s" }}
+                      />
+                      <MapPin className="h-8 w-8 text-[#009879] relative z-10" />
+                    </div>
+                  </div>
+                  <div className="absolute top-1/2 right-1/4">
+                    <div className="relative">
+                      <div
+                        className="absolute inset-0 bg-[#006C70] rounded-full blur-lg opacity-40 animate-ping-slow"
+                        style={{ animationDelay: "2s" }}
+                      />
+                      <MapPin className="h-8 w-8 text-[#006C70] relative z-10" />
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </section>
+
         <section className="observe-section px-4 py-16 md:py-20 bg-gradient-to-br from-red-50 to-orange-50 dark:from-red-950/20 dark:to-orange-950/20 opacity-0 translate-y-8 transition-all duration-700 ease-motion">
           <div className="max-w-4xl mx-auto">
             <Card className="border-red-200 dark:border-red-900 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl overflow-hidden">
@@ -348,7 +539,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="observe-section px-4 py-16 md:py-20 opacity-0 translate-y-8 transition-all duration-700 ease-motion">
+        <section className="observe-section px-4 py-16 md:py-20 bg-slate-50 opacity-0 translate-y-8 transition-all duration-700 ease-motion">
           <div className="max-w-6xl mx-auto">
             <h2 className="text-3xl md:text-4xl font-extrabold text-center mb-12 text-[#006C70] text-balance">
               Download Forms
@@ -413,73 +604,7 @@ export default function HomePage() {
         </section>
       </main>
 
-      <footer className="bg-[#006C70] text-white px-4 py-12 mt-auto relative overflow-hidden">
-        <div className="absolute bottom-0 right-0 w-64 h-64 african-pattern text-[#E6B325] opacity-20 pointer-events-none" />
-        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
-          <div>
-            <h3 className="font-extrabold text-lg mb-4 text-[#E6B325]">Site Links</h3>
-            <ul className="space-y-2 font-medium">
-              <li>
-                <a href="#" className="hover:text-[#E6B325] transition-colors">
-                  Home
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-[#E6B325] transition-colors">
-                  All Services
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-[#E6B325] transition-colors">
-                  Forms
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-[#E6B325] transition-colors">
-                  Representatives
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="font-extrabold text-lg mb-4 text-[#E6B325]">Contact Info</h3>
-            <ul className="space-y-2 font-medium">
-              <li className="flex items-center gap-2">
-                <Phone className="h-4 w-4 text-[#E6B325]" />
-                <span>+232 XX XXX XXXX</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <Mail className="h-4 w-4 text-[#E6B325]" />
-                <span>info@civicaccess.sl</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <MapPin className="h-4 w-4 text-[#E6B325]" />
-                <span>Freetown, Sierra Leone</span>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="font-extrabold text-lg mb-4 text-[#E6B325]">About</h3>
-            <p className="text-sm font-medium text-white/90 mb-4">
-              CivicAccess helps Sierra Leoneans access verified government information quickly and transparently.
-            </p>
-            <div className="flex gap-4">
-              <a href="#" className="hover:text-[#E6B325] transition-colors text-sm font-medium">
-                Privacy Policy
-              </a>
-              <a href="#" className="hover:text-[#E6B325] transition-colors text-sm font-medium">
-                Terms
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div className="max-w-6xl mx-auto mt-8 pt-8 border-t border-white/20 text-center text-sm font-medium text-white/80">
-          <p>© 2025 CivicAccess. Built with transparency for Sierra Leone.</p>
-        </div>
-      </footer>
+      <Footer />
     </div>
   )
 }

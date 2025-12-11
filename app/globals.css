@@ -313,4 +313,131 @@
   html {
     scroll-behavior: smooth;
   }
+
+  @keyframes map-pin-pulse {
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(1.15);
+      opacity: 0.85;
+    }
+  }
+
+  .map-pin-pulse {
+    animation: map-pin-pulse 2s ease-in-out infinite;
+  }
+
+  .service-card:hover,
+  .form-card:hover,
+  .related-card:hover {
+    transform: translateY(-4px) scale(1.02);
+  }
+
+  .service-card,
+  .form-card,
+  .related-card,
+  .service-section {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .service-section:hover {
+    box-shadow: 0 20px 60px rgba(0, 108, 112, 0.12), 0 8px 24px rgba(0, 0, 0, 0.08);
+  }
+
+  .bg-teal-50 {
+    background-color: #e6f7f7;
+  }
+  .bg-teal-100 {
+    background-color: #b3e6e6;
+  }
+  .bg-teal-600 {
+    background-color: #006c70;
+  }
+  .bg-teal-700 {
+    background-color: #005559;
+  }
+  .bg-gold-50 {
+    background-color: #fdf8e8;
+  }
+  .bg-gold-100 {
+    background-color: #f9eecc;
+  }
+  .bg-gold-500 {
+    background-color: #e6b325;
+  }
+  .bg-emerald-50 {
+    background-color: #e6f7f3;
+  }
+  .bg-emerald-100 {
+    background-color: #b3e6dd;
+  }
+  .bg-emerald-600 {
+    background-color: #009879;
+  }
+  .bg-emerald-700 {
+    background-color: #007a61;
+  }
+
+  .text-teal-600 {
+    color: #006c70;
+  }
+  .text-teal-700 {
+    color: #005559;
+  }
+  .text-teal-900 {
+    color: #003033;
+  }
+  .text-gold-500 {
+    color: #e6b325;
+  }
+  .text-gold-600 {
+    color: #d4a320;
+  }
+  .text-gold-700 {
+    color: #b8901c;
+  }
+  .text-emerald-50 {
+    color: #e6f7f3;
+  }
+  .text-emerald-100 {
+    color: #b3e6dd;
+  }
+  .text-emerald-600 {
+    color: #009879;
+  }
+  .text-emerald-700 {
+    color: #007a61;
+  }
+
+  .border-teal-200 {
+    border-color: #99d9db;
+  }
+  .border-teal-400 {
+    border-color: #4dc3c7;
+  }
+  .border-gold-200 {
+    border-color: #f2dc9a;
+  }
+  .border-gold-500 {
+    border-color: #e6b325;
+  }
+
+  .hover\:bg-teal-700:hover {
+    background-color: #005559;
+  }
+  .hover\:bg-emerald-700:hover {
+    background-color: #007a61;
+  }
+  .hover\:bg-gold-50:hover {
+    background-color: #fdf8e8;
+  }
+  .hover\:border-teal-400:hover {
+    border-color: #4dc3c7;
+  }
+  .hover\:text-gold-400:hover {
+    color: #ecca5f;
+  }
 }
