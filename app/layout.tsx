@@ -1,16 +1,19 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Geist, Geist_Mono } from "next/font/google"
+import { Inter } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import "./globals.css"
 
-const _geist = Geist({ subsets: ["latin"] })
-const _geistMono = Geist_Mono({ subsets: ["latin"] })
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["500", "800"],
+  variable: "--font-inter",
+})
 
 export const metadata: Metadata = {
-  title: "CivicAccess - Official Government Services Portal",
+  title: "CivicAccess - Find Verified Government Information in One Place",
   description:
-    "Access official government information and services quickly. Find passport services, national ID registration, driver's license applications, and more.",
+    "Requirements, fees, timelines, locations — all clear and accessible. Official government services for Sierra Leone.",
   generator: "v0.app",
   icons: {
     icon: [
@@ -38,7 +41,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`font-sans antialiased`}>
+      <body className={`${inter.variable} font-sans antialiased`}>
         {children}
         <Analytics />
       </body>

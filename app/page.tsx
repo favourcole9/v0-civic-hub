@@ -12,177 +12,291 @@ import {
   ShieldAlert,
   Users,
   MapPin,
-  Smartphone,
-  Home,
-  Briefcase,
+  ShieldCheck,
+  Calculator,
   GraduationCap,
-  Heart,
+  CheckCircle2,
+  Clock,
+  FileCheck,
+  Download,
+  Wifi,
+  Zap,
+  MessageCircle,
+  Mic,
+  AlertTriangle,
+  Phone,
+  Mail,
 } from "lucide-react"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { useEffect, useRef, useState } from "react"
+
+function CivicLogo() {
+  return (
+    <div className="flex items-center gap-2 animate-logo-fade">
+      <div className="relative">
+        <ShieldCheck className="h-8 w-8 text-[#006C70]" />
+        <MapPin className="absolute -bottom-1 -right-1 h-4 w-4 text-[#E6B325]" />
+      </div>
+      <span className="text-2xl font-extrabold text-[#006C70]">CivicAccess</span>
+    </div>
+  )
+}
 
 export default function HomePage() {
+  const [isSearchFocused, setIsSearchFocused] = useState(false)
+  const [searchValue, setSearchValue] = useState("")
+  const carouselRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("animate-in")
+          }
+        })
+      },
+      { threshold: 0.1, rootMargin: "0px 0px -50px 0px" },
+    )
+
+    const sections = document.querySelectorAll(".observe-section")
+    sections.forEach((section) => observer.observe(section))
+
+    return () => observer.disconnect()
+  }, [])
+
+  const scrollCarousel = (direction: "left" | "right") => {
+    if (carouselRef.current) {
+      const scrollAmount = 280
+      const newScrollPosition =
+        direction === "left"
+          ? carouselRef.current.scrollLeft - scrollAmount
+          : carouselRef.current.scrollLeft + scrollAmount
+
+      carouselRef.current.scrollTo({
+        left: newScrollPosition,
+        behavior: "smooth",
+      })
+    }
+  }
+
   return (
     <div className="min-h-screen flex flex-col">
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#1e3a8a] via-[#0d9488] to-[#ca8a04] animate-gradient">
-        {/* Animated background with African-inspired pattern */}
+      <nav className="sticky top-0 z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 py-4 shadow-sm">
+        <div className="max-w-7xl mx-auto flex items-center justify-between">
+          <CivicLogo />
+          <Button variant="ghost" size="sm" className="text-[#006C70] hover:bg-[#006C70]/10">
+            Menu
+          </Button>
+        </div>
+      </nav>
+
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#006C70] via-[#009879] to-[#E6B325] animate-gradient-slow">
         <div className="absolute inset-0 african-pattern-dots text-white pointer-events-none" />
         <div className="absolute inset-0 opacity-20">
-          <div className="absolute top-20 left-10 w-72 h-72 bg-white rounded-full blur-3xl animate-pulse" />
-          <div className="absolute bottom-20 right-10 w-96 h-96 bg-teal-200 rounded-full blur-3xl animate-pulse delay-1000" />
+          <div className="absolute top-20 left-10 w-72 h-72 bg-white rounded-full blur-3xl animate-pulse-slow" />
+          <div className="absolute bottom-20 right-10 w-96 h-96 bg-[#009879] rounded-full blur-3xl animate-pulse-slow" />
         </div>
 
         <div className="relative px-4 py-16 md:py-24">
           <div className="max-w-4xl mx-auto text-center">
             <div className="mb-8 animate-fade-in">
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 text-balance">
-                Your One-Stop Civic Information Portal
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-4 text-balance leading-tight">
+                Find Verified Government Information in One Place
               </h1>
-              <p className="text-xl md:text-2xl text-white/95 mb-10 text-pretty">
-                Official prices. Verified processes. Zero middlemen.
+              <p className="text-lg md:text-xl text-white/95 mb-10 font-medium text-pretty">
+                Requirements, fees, timelines, locations — all clear and accessible.
               </p>
             </div>
 
-            {/* Animated search bar */}
-            <div className="relative max-w-2xl mx-auto animate-slide-up delay-200">
+            <div className="relative max-w-2xl mx-auto mb-8 animate-slide-up delay-200">
               <div className="relative group">
-                <Search className="absolute left-5 top-1/2 -translate-y-1/2 text-muted-foreground h-6 w-6 transition-transform group-focus-within:scale-110 group-focus-within:text-primary" />
+                <Search
+                  className={`absolute left-5 top-1/2 -translate-y-1/2 text-slate-400 h-6 w-6 transition-all duration-300 ease-motion ${
+                    isSearchFocused ? "scale-110 text-[#006C70]" : ""
+                  } ${searchValue ? "animate-bounce-subtle" : ""}`}
+                />
                 <Input
                   type="search"
-                  placeholder="Search for a service… (Passport, NCRA, Driver's License)"
-                  className="pl-14 pr-6 py-7 text-base md:text-lg rounded-2xl shadow-2xl bg-white border-0 transition-all focus:shadow-[0_0_40px_rgba(255,255,255,0.4)] focus:scale-[1.02]"
+                  placeholder="Search for a service… (e.g., Passport, NCRA, Birth Certificate)"
+                  value={searchValue}
+                  onChange={(e) => setSearchValue(e.target.value)}
+                  onFocus={() => setIsSearchFocused(true)}
+                  onBlur={() => setIsSearchFocused(false)}
+                  className={`pl-14 pr-6 py-7 text-base md:text-lg rounded-2xl shadow-2xl bg-white border-0 transition-all duration-300 ease-motion hover:scale-[1.02] ${
+                    isSearchFocused ? "scale-[1.02] shadow-glow ring-4 ring-white/30" : ""
+                  }`}
                 />
               </div>
+            </div>
+
+            <div className="flex flex-wrap gap-3 justify-center animate-slide-up delay-400">
+              {["Passport", "Driver's License", "NCRA", "Business Registration"].map((item) => (
+                <button
+                  key={item}
+                  className="px-5 py-2.5 bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white rounded-full text-sm font-medium transition-all duration-300 ease-motion hover:scale-105 active:scale-95 border border-white/30"
+                >
+                  {item}
+                </button>
+              ))}
             </div>
           </div>
         </div>
       </section>
-      {/* </CHANGE> */}
 
       <main className="flex-1">
-        <section className="px-4 py-12 md:py-16 bg-gradient-to-b from-slate-50 to-white dark:from-slate-950 dark:to-slate-900">
+        <section className="observe-section px-4 py-16 md:py-20 opacity-0 translate-y-8 transition-all duration-700 ease-motion">
           <div className="max-w-6xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold text-center mb-10 text-balance">Quick Actions</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+            <h2 className="text-3xl md:text-4xl font-extrabold text-center mb-12 text-[#006C70] text-balance">
+              Top Government Services
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {[
-                { icon: FileText, title: "Passport Services", color: "from-blue-600 to-cyan-500" },
-                { icon: CreditCard, title: "National ID (NCRA)", color: "from-teal-600 to-emerald-500" },
-                { icon: Car, title: "Driver's License", color: "from-indigo-600 to-blue-500" },
-                { icon: Building2, title: "Business Registration", color: "from-amber-600 to-yellow-500" },
+                {
+                  icon: FileText,
+                  title: "Passport Services",
+                  desc: "Apply, renew, or track your passport",
+                  color: "#006C70",
+                },
+                {
+                  icon: CreditCard,
+                  title: "NCRA / Birth Certificate",
+                  desc: "Register births and get certificates",
+                  color: "#009879",
+                },
+                { icon: Car, title: "Driver's License", desc: "New license or renewal", color: "#006C70" },
+                {
+                  icon: Building2,
+                  title: "Business Registration",
+                  desc: "Register and formalize your business",
+                  color: "#E6B325",
+                },
+                {
+                  icon: Calculator,
+                  title: "Taxpayer ID (NRA)",
+                  desc: "Get your tax identification number",
+                  color: "#009879",
+                },
+                {
+                  icon: GraduationCap,
+                  title: "School/College Services",
+                  desc: "Transcripts and certifications",
+                  color: "#006C70",
+                },
               ].map((service, i) => (
                 <Card
                   key={i}
-                  className="group hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 cursor-pointer rounded-2xl border-2 border-transparent hover:border-teal-500/20 overflow-hidden"
+                  className="group hover:shadow-lift hover:scale-[1.03] transition-all duration-300 ease-motion cursor-pointer rounded-xl border-2 border-transparent hover:border-[#006C70]/20 overflow-hidden active:scale-[0.98] bg-white"
                 >
                   <CardContent className="p-6 relative">
-                    <div className="absolute top-0 right-0 w-20 h-20 african-pattern text-teal-600 pointer-events-none" />
                     <div
-                      className={`relative bg-gradient-to-br ${service.color} p-4 rounded-xl mb-4 group-hover:scale-110 transition-transform duration-300 shadow-lg`}
+                      className="absolute inset-0 african-pattern pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                      style={{ color: service.color }}
+                    />
+                    <div
+                      className="p-4 rounded-xl mb-4 group-hover:rotate-3 transition-all duration-300 ease-motion shadow-md inline-block"
+                      style={{ backgroundColor: service.color }}
                     >
                       <service.icon className="h-8 w-8 text-white" />
                     </div>
-                    <h3 className="font-semibold text-lg text-balance">{service.title}</h3>
+                    <h3 className="font-extrabold text-lg mb-2 text-balance">{service.title}</h3>
+                    <p className="text-sm text-slate-600 dark:text-slate-400 font-medium">{service.desc}</p>
                   </CardContent>
                 </Card>
               ))}
             </div>
           </div>
         </section>
-        {/* </CHANGE> */}
 
-        <section className="px-4 py-12 md:py-16">
+        <section className="observe-section px-4 py-16 md:py-20 bg-gradient-to-b from-slate-50 to-white dark:from-slate-900 dark:to-slate-950 opacity-0 translate-y-8 transition-all duration-700 ease-motion">
           <div className="max-w-6xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold text-center mb-10 text-balance">Most Requested Services</h2>
-            <div className="flex gap-3 overflow-x-auto pb-4 scrollbar-hide snap-x snap-mandatory px-2">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl md:text-4xl font-extrabold mb-3 text-[#006C70] text-balance">
+                Verified Information, No Surprises
+              </h2>
+              <p className="text-lg text-slate-600 dark:text-slate-400 font-medium">
+                Everything you need to know before you go
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {[
-                { icon: FileText, name: "Birth Certificate" },
-                { icon: GraduationCap, name: "School Records" },
-                { icon: Heart, name: "Marriage License" },
-                { icon: Home, name: "Property Tax" },
-                { icon: Briefcase, name: "Work Permit" },
-                { icon: Smartphone, name: "SIM Registration" },
-                { icon: MapPin, name: "Land Registry" },
-              ].map((service, i) => (
-                <div
+                { icon: Calculator, title: "Official Fees", desc: "Le 250,000 - Le 500,000", color: "#E6B325" },
+                { icon: FileCheck, title: "Required Documents", desc: "ID, Photo, Birth Cert", color: "#009879" },
+                { icon: Clock, title: "Processing Time", desc: "3-7 business days", color: "#006C70" },
+                { icon: CheckCircle2, title: "Verified", desc: "Updated: Dec 2024", color: "#009879" },
+              ].map((item, i) => (
+                <Card
                   key={i}
-                  className="flex-shrink-0 snap-center opacity-0 animate-fade-in"
-                  style={{ animationDelay: `${i * 0.1}s`, animationFillMode: "forwards" }}
+                  className="group hover:shadow-lift transition-all duration-300 ease-motion rounded-xl border-2 border-slate-200 dark:border-slate-800 bg-white"
                 >
-                  <Card className="hover:shadow-xl transition-all duration-300 cursor-pointer rounded-full border-2 hover:border-teal-500 hover:bg-gradient-to-br hover:from-teal-50 hover:to-blue-50 dark:hover:from-teal-950/30 dark:hover:to-blue-950/30">
-                    <CardContent className="px-6 py-4 flex items-center gap-3">
-                      <service.icon className="h-5 w-5 text-teal-600 dark:text-teal-400 shrink-0" />
-                      <span className="font-medium whitespace-nowrap">{service.name}</span>
-                    </CardContent>
-                  </Card>
-                </div>
+                  <CardContent className="p-6 text-center">
+                    <div
+                      className="p-3 rounded-full mb-4 inline-block transition-transform duration-300 group-hover:scale-110"
+                      style={{ backgroundColor: `${item.color}20` }}
+                    >
+                      <item.icon className="h-6 w-6" style={{ color: item.color }} />
+                    </div>
+                    <h3 className="font-extrabold text-base mb-2">{item.title}</h3>
+                    <p className="text-sm font-bold" style={{ color: item.color }}>
+                      {item.desc}
+                    </p>
+                  </CardContent>
+                </Card>
               ))}
             </div>
           </div>
         </section>
-        {/* </CHANGE> */}
 
-        <section className="px-4 py-12 md:py-16 bg-gradient-to-br from-amber-50 via-yellow-50 to-orange-50 dark:from-amber-950/20 dark:via-yellow-950/20 dark:to-orange-950/20">
+        <section className="observe-section px-4 py-16 md:py-20 opacity-0 translate-y-8 transition-all duration-700 ease-motion">
           <div className="max-w-4xl mx-auto">
-            <Card className="border-amber-300 dark:border-amber-700 bg-gradient-to-br from-amber-100 to-yellow-100 dark:from-amber-950/50 dark:to-yellow-950/50 rounded-2xl shadow-2xl overflow-hidden relative">
-              {/* African pattern overlay */}
-              <div className="absolute inset-0 african-pattern text-amber-600 pointer-events-none" />
-              <CardContent className="p-8 md:p-12 text-center relative z-10">
-                {/* Animated shield icon */}
+            <Card className="rounded-2xl shadow-xl border-2 border-slate-200 dark:border-slate-800 overflow-hidden bg-white">
+              <CardContent className="p-8 md:p-12 relative">
+                <div className="absolute top-0 right-0 w-40 h-40 african-pattern-dots text-[#006C70] pointer-events-none" />
                 <div className="flex justify-center mb-6">
                   <div className="relative">
-                    <div className="absolute inset-0 bg-amber-500 rounded-full blur-xl opacity-60 animate-pulse" />
-                    <div className="relative bg-gradient-to-br from-amber-500 to-orange-600 p-5 rounded-full shadow-lg">
-                      <ShieldAlert className="h-10 w-10 text-white animate-bounce" />
+                    <div className="absolute inset-0 bg-[#006C70] rounded-full blur-xl opacity-30 animate-pulse-slow" />
+                    <div className="relative bg-gradient-to-br from-[#006C70] to-[#009879] p-4 rounded-full shadow-lg">
+                      <Users className="h-10 w-10 text-white" />
                     </div>
                   </div>
                 </div>
-                <h2 className="text-3xl md:text-4xl font-bold mb-4 text-amber-900 dark:text-amber-100 text-balance">
-                  Avoid Middlemen
+                <h2 className="text-3xl md:text-4xl font-extrabold mb-4 text-center text-[#006C70] text-balance">
+                  Find Your Representatives
                 </h2>
-                <p className="text-lg md:text-xl text-amber-800 dark:text-amber-200 max-w-2xl mx-auto text-pretty">
-                  See official prices and requirements before you visit.
-                </p>
-              </CardContent>
-            </Card>
-          </div>
-        </section>
-        {/* </CHANGE> */}
-
-        <section className="px-4 py-12 md:py-16">
-          <div className="max-w-3xl mx-auto">
-            <Card className="rounded-2xl shadow-xl border-2 border-slate-200 dark:border-slate-800 hover:border-teal-500/30 transition-colors">
-              <CardContent className="p-8 md:p-12 relative">
-                <div className="absolute top-0 left-0 w-32 h-32 african-pattern-dots text-teal-600 pointer-events-none" />
-                <div className="flex justify-center mb-6">
-                  <div className="bg-gradient-to-br from-blue-600 via-teal-600 to-yellow-600 p-4 rounded-full shadow-lg">
-                    <Users className="h-10 w-10 text-white animate-pulse" />
-                  </div>
-                </div>
-                <h2 className="text-3xl md:text-4xl font-bold mb-4 text-center text-balance">
-                  Find Your Representative
-                </h2>
-                <p className="text-muted-foreground mb-8 text-center text-pretty">
-                  Connect with your elected officials and local government representatives
+                <p className="text-slate-600 dark:text-slate-400 mb-8 text-center font-medium text-pretty">
+                  See your MP, Councilor, and their contact information
                 </p>
 
-                {/* Mini form */}
-                <div className="space-y-4 max-w-md mx-auto mb-6">
+                <div className="space-y-4 max-w-md mx-auto mb-8">
                   <Select>
-                    <SelectTrigger className="rounded-xl py-6 border-2 hover:border-teal-500 transition-colors">
+                    <SelectTrigger className="rounded-xl py-6 border-2 hover:border-[#006C70] transition-all duration-300 ease-motion hover:shadow-md font-medium">
                       <SelectValue placeholder="Select District" />
                     </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="district1">Western District</SelectItem>
-                      <SelectItem value="district2">Eastern District</SelectItem>
-                      <SelectItem value="district3">Northern District</SelectItem>
-                      <SelectItem value="district4">Southern District</SelectItem>
+                    <SelectContent className="animate-dropdown">
+                      <SelectItem value="western">Western Area</SelectItem>
+                      <SelectItem value="eastern">Eastern Province</SelectItem>
+                      <SelectItem value="northern">Northern Province</SelectItem>
+                      <SelectItem value="southern">Southern Province</SelectItem>
                     </SelectContent>
                   </Select>
 
                   <Select>
-                    <SelectTrigger className="rounded-xl py-6 border-2 hover:border-teal-500 transition-colors">
+                    <SelectTrigger className="rounded-xl py-6 border-2 hover:border-[#006C70] transition-all duration-300 ease-motion hover:shadow-md font-medium">
+                      <SelectValue placeholder="Select Chiefdom" />
+                    </SelectTrigger>
+                    <SelectContent className="animate-dropdown">
+                      <SelectItem value="chiefdom1">Chiefdom 1</SelectItem>
+                      <SelectItem value="chiefdom2">Chiefdom 2</SelectItem>
+                      <SelectItem value="chiefdom3">Chiefdom 3</SelectItem>
+                    </SelectContent>
+                  </Select>
+
+                  <Select>
+                    <SelectTrigger className="rounded-xl py-6 border-2 hover:border-[#006C70] transition-all duration-300 ease-motion hover:shadow-md font-medium">
                       <SelectValue placeholder="Select Constituency" />
                     </SelectTrigger>
-                    <SelectContent>
+                    <SelectContent className="animate-dropdown">
                       <SelectItem value="const1">Constituency 001</SelectItem>
                       <SelectItem value="const2">Constituency 002</SelectItem>
                       <SelectItem value="const3">Constituency 003</SelectItem>
@@ -193,85 +307,179 @@ export default function HomePage() {
                 <div className="text-center">
                   <Button
                     size="lg"
-                    className="rounded-xl px-10 py-6 bg-gradient-to-r from-blue-600 via-teal-600 to-yellow-600 hover:shadow-2xl transition-all hover:scale-105 text-white font-semibold"
+                    className="group rounded-xl px-10 py-6 bg-gradient-to-r from-[#006C70] to-[#009879] hover:shadow-2xl transition-all duration-300 ease-motion hover:scale-105 active:scale-95 text-white font-extrabold relative overflow-hidden"
                   >
-                    Open Full Finder
+                    <span className="relative z-10">Show My Representatives</span>
                   </Button>
                 </div>
               </CardContent>
             </Card>
           </div>
         </section>
-        {/* </CHANGE> */}
 
-        <section className="px-4 py-12 md:py-16 bg-gradient-to-b from-slate-50 to-slate-100 dark:from-slate-950 dark:to-slate-900">
-          <div className="max-w-5xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold text-center mb-10 text-balance">
-              Locate Approved Government Offices Near You
-            </h2>
-            <Card className="rounded-2xl overflow-hidden shadow-2xl border-2 border-slate-200 dark:border-slate-800">
-              <CardContent className="p-0">
-                <div className="relative bg-gradient-to-br from-slate-200 via-teal-100 to-blue-100 dark:from-slate-800 dark:via-teal-950/30 dark:to-blue-950/30 aspect-video flex items-center justify-center">
-                  <div className="absolute inset-0 african-pattern-dots text-teal-600 pointer-events-none" />
-                  <div className="text-center p-8 relative z-10">
-                    <div className="relative inline-block">
-                      <div className="absolute inset-0 bg-teal-500 rounded-full blur-xl opacity-30 animate-pulse" />
-                      <MapPin className="relative h-16 w-16 mx-auto mb-4 text-teal-600 dark:text-teal-400 animate-bounce" />
+        <section className="observe-section px-4 py-16 md:py-20 bg-gradient-to-br from-red-50 to-orange-50 dark:from-red-950/20 dark:to-orange-950/20 opacity-0 translate-y-8 transition-all duration-700 ease-motion">
+          <div className="max-w-4xl mx-auto">
+            <Card className="border-red-200 dark:border-red-900 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl overflow-hidden">
+              <CardContent className="p-8 md:p-12 text-center relative">
+                <div className="absolute inset-0 african-pattern text-red-600 pointer-events-none opacity-5" />
+                <div className="flex justify-center mb-6">
+                  <div className="relative">
+                    <div className="absolute inset-0 bg-red-500 rounded-full blur-xl opacity-40 animate-pulse-slow" />
+                    <div className="relative bg-gradient-to-br from-red-500 to-orange-600 p-5 rounded-full shadow-lg">
+                      <AlertTriangle className="h-10 w-10 text-white" />
                     </div>
-                    <p className="text-lg font-semibold text-slate-700 dark:text-slate-300">Interactive map preview</p>
-                    <p className="text-sm text-slate-600 dark:text-slate-400 mt-2">
-                      Click to view nearby government offices
-                    </p>
                   </div>
                 </div>
+                <h2 className="text-3xl md:text-4xl font-extrabold mb-4 text-red-700 dark:text-red-400 text-balance">
+                  Report a Bribe
+                </h2>
+                <p className="text-lg text-slate-700 dark:text-slate-300 mb-6 font-medium text-pretty max-w-2xl mx-auto">
+                  Your report is anonymous and confidential. Help us fight corruption and protect your fellow citizens.
+                </p>
+                <Button
+                  size="lg"
+                  className="rounded-xl px-10 py-6 bg-gradient-to-r from-red-600 to-orange-600 hover:shadow-2xl transition-all duration-300 ease-motion hover:scale-105 active:scale-95 text-white font-extrabold"
+                >
+                  <ShieldAlert className="mr-2 h-5 w-5" />
+                  Submit Anonymous Report
+                </Button>
               </CardContent>
             </Card>
           </div>
         </section>
-        {/* </CHANGE> */}
 
-        {/* View All Services */}
-        <section className="px-4 py-12 md:py-16">
-          <div className="text-center">
-            <Button
-              size="lg"
-              variant="outline"
-              className="rounded-xl px-12 py-6 text-lg border-2 border-slate-300 hover:bg-gradient-to-r hover:from-blue-600 hover:via-teal-600 hover:to-yellow-600 hover:text-white hover:border-transparent transition-all bg-transparent hover:shadow-xl hover:scale-105 font-semibold"
-            >
-              View All Services
-            </Button>
+        <section className="observe-section px-4 py-16 md:py-20 opacity-0 translate-y-8 transition-all duration-700 ease-motion">
+          <div className="max-w-6xl mx-auto">
+            <h2 className="text-3xl md:text-4xl font-extrabold text-center mb-12 text-[#006C70] text-balance">
+              Download Forms
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {[
+                "Passport Application Form",
+                "Business Registration Form",
+                "Driver's License Renewal",
+                "Birth Certificate Request",
+                "Tax Registration (NRA)",
+                "Land Transfer Form",
+              ].map((form, i) => (
+                <Card
+                  key={i}
+                  className="group hover:shadow-lift hover:-translate-y-1 transition-all duration-300 ease-motion cursor-pointer rounded-xl border-2 border-slate-200 hover:border-[#006C70] bg-white"
+                >
+                  <CardContent className="p-6 flex items-center gap-4">
+                    <div className="p-3 bg-[#006C70]/10 rounded-lg group-hover:bg-[#006C70] transition-colors duration-300">
+                      <Download className="h-6 w-6 text-[#006C70] group-hover:text-white transition-colors duration-300" />
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="font-extrabold text-sm text-balance">{form}</h3>
+                      <p className="text-xs text-slate-500 font-medium">PDF • 2 pages</p>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="observe-section px-4 py-16 md:py-20 bg-gradient-to-b from-[#006C70] to-[#009879] text-white opacity-0 translate-y-8 transition-all duration-700 ease-motion">
+          <div className="max-w-6xl mx-auto">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl md:text-4xl font-extrabold mb-4 text-balance">Built for Salone</h2>
+              <p className="text-lg text-white/90 font-medium">Works for everyone, everywhere</p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {[
+                { icon: Wifi, title: "Offline Mode", desc: "Works without internet (PWA)" },
+                { icon: Zap, title: "Lite Mode", desc: "Low data usage" },
+                { icon: MessageCircle, title: "WhatsApp Bot", desc: "Get info via WhatsApp" },
+                { icon: Mic, title: "Voice in Krio", desc: "Audio instructions available" },
+              ].map((feature, i) => (
+                <Card
+                  key={i}
+                  className="group bg-white/10 backdrop-blur-sm border-white/20 hover:bg-white/20 transition-all duration-300 ease-motion rounded-xl hover:scale-105"
+                >
+                  <CardContent className="p-6 text-center">
+                    <div className="p-4 bg-white/20 rounded-full mb-4 inline-block group-hover:scale-110 transition-transform duration-300">
+                      <feature.icon className="h-8 w-8 text-white" />
+                    </div>
+                    <h3 className="font-extrabold text-base mb-2">{feature.title}</h3>
+                    <p className="text-sm text-white/80 font-medium">{feature.desc}</p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
           </div>
         </section>
       </main>
 
-      <footer className="border-t bg-gradient-to-b from-slate-100 to-slate-200 dark:from-slate-900 dark:to-slate-950 px-4 py-10 mt-auto relative">
-        <div className="absolute bottom-0 right-0 w-40 h-40 african-pattern text-teal-600 opacity-50 pointer-events-none" />
-        <div className="max-w-5xl mx-auto text-center relative z-10">
-          <div className="flex flex-wrap justify-center items-center gap-6 text-sm font-medium">
-            <a href="#" className="hover:text-teal-600 transition-colors flex items-center gap-2 group">
-              <div className="w-7 h-7 rounded-full bg-teal-100 dark:bg-teal-900/30 flex items-center justify-center group-hover:bg-teal-200 dark:group-hover:bg-teal-800/40 transition-colors">
-                <FileText className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
-              </div>
-              <span>About</span>
-            </a>
-            <span className="text-slate-400">•</span>
-            <a href="#" className="hover:text-teal-600 transition-colors flex items-center gap-2 group">
-              <div className="w-7 h-7 rounded-full bg-teal-100 dark:bg-teal-900/30 flex items-center justify-center group-hover:bg-teal-200 dark:group-hover:bg-teal-800/40 transition-colors">
-                <Users className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
-              </div>
-              <span>Contact</span>
-            </a>
-            <span className="text-slate-400">•</span>
-            <a href="#" className="hover:text-teal-600 transition-colors flex items-center gap-2 group">
-              <div className="w-7 h-7 rounded-full bg-teal-100 dark:bg-teal-900/30 flex items-center justify-center group-hover:bg-teal-200 dark:group-hover:bg-teal-800/40 transition-colors">
-                <ShieldAlert className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
-              </div>
-              <span>Privacy</span>
-            </a>
+      <footer className="bg-[#006C70] text-white px-4 py-12 mt-auto relative overflow-hidden">
+        <div className="absolute bottom-0 right-0 w-64 h-64 african-pattern text-[#E6B325] opacity-20 pointer-events-none" />
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
+          <div>
+            <h3 className="font-extrabold text-lg mb-4 text-[#E6B325]">Site Links</h3>
+            <ul className="space-y-2 font-medium">
+              <li>
+                <a href="#" className="hover:text-[#E6B325] transition-colors">
+                  Home
+                </a>
+              </li>
+              <li>
+                <a href="#" className="hover:text-[#E6B325] transition-colors">
+                  All Services
+                </a>
+              </li>
+              <li>
+                <a href="#" className="hover:text-[#E6B325] transition-colors">
+                  Forms
+                </a>
+              </li>
+              <li>
+                <a href="#" className="hover:text-[#E6B325] transition-colors">
+                  Representatives
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="font-extrabold text-lg mb-4 text-[#E6B325]">Contact Info</h3>
+            <ul className="space-y-2 font-medium">
+              <li className="flex items-center gap-2">
+                <Phone className="h-4 w-4 text-[#E6B325]" />
+                <span>+232 XX XXX XXXX</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <Mail className="h-4 w-4 text-[#E6B325]" />
+                <span>info@civicaccess.sl</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <MapPin className="h-4 w-4 text-[#E6B325]" />
+                <span>Freetown, Sierra Leone</span>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="font-extrabold text-lg mb-4 text-[#E6B325]">About</h3>
+            <p className="text-sm font-medium text-white/90 mb-4">
+              CivicAccess helps Sierra Leoneans access verified government information quickly and transparently.
+            </p>
+            <div className="flex gap-4">
+              <a href="#" className="hover:text-[#E6B325] transition-colors text-sm font-medium">
+                Privacy Policy
+              </a>
+              <a href="#" className="hover:text-[#E6B325] transition-colors text-sm font-medium">
+                Terms
+              </a>
+            </div>
           </div>
         </div>
+
+        <div className="max-w-6xl mx-auto mt-8 pt-8 border-t border-white/20 text-center text-sm font-medium text-white/80">
+          <p>© 2025 CivicAccess. Built with transparency for Sierra Leone.</p>
+        </div>
       </footer>
-      {/* </CHANGE> */}
     </div>
   )
 }
