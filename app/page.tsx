@@ -1,5 +1,4 @@
 "use client"
-
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -332,7 +331,7 @@ export default function HomePage() {
         </section>
 
         <section className="observe-section px-4 py-16 md:py-20 bg-slate-50 opacity-0 translate-y-8 transition-all duration-700 ease-motion">
-          <div className="max-w-4xl mx-auto">
+          <div className="max-w-6xl mx-auto">
             <Card className="rounded-2xl shadow-xl border-2 border-slate-200 overflow-hidden bg-white">
               <CardContent className="p-8 md:p-12 relative">
                 <div className="absolute top-0 right-0 w-40 h-40 african-pattern-dots text-[#006C70] pointer-events-none" />

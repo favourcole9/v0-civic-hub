@@ -1,3 +1,4 @@
+import Link from "next/link"
 import { Phone, Mail, MapPin } from "lucide-react"
 
 export function Footer() {
@@ -10,9 +11,9 @@ export function Footer() {
           <p className="text-sm font-medium text-white/90 mb-4">
             CivicAccess helps Sierra Leoneans access verified government information quickly and transparently.
           </p>
-          <a href="/about" className="text-sm font-medium hover:text-[#E6B325] transition-colors">
+          <Link href="/about" className="text-sm font-medium hover:text-[#E6B325] transition-colors">
             Learn More →
-          </a>
+          </Link>
         </div>
 
         <div>
@@ -37,19 +38,19 @@ export function Footer() {
           <h3 className="font-extrabold text-lg mb-4 text-[#E6B325]">Privacy</h3>
           <ul className="space-y-2 text-sm font-medium">
             <li>
-              <a href="#" className="hover:text-[#E6B325] transition-colors">
+              <Link href="#" className="hover:text-[#E6B325] transition-colors">
                 Privacy Policy
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="#" className="hover:text-[#E6B325] transition-colors">
+              <Link href="#" className="hover:text-[#E6B325] transition-colors">
                 Terms of Service
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="#" className="hover:text-[#E6B325] transition-colors">
+              <Link href="#" className="hover:text-[#E6B325] transition-colors">
                 Cookie Policy
-              </a>
+              </Link>
             </li>
           </ul>
         </div>
