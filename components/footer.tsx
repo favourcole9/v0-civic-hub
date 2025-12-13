@@ -10,7 +10,7 @@ export function Footer() {
           <p className="text-sm font-medium text-white/90 mb-4">
             CivicAccess helps Sierra Leoneans access verified government information quickly and transparently.
           </p>
-          <a href="#" className="text-sm font-medium hover:text-[#E6B325] transition-colors">
+          <a href="/about" className="text-sm font-medium hover:text-[#E6B325] transition-colors">
             Learn More →
           </a>
         </div>

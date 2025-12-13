@@ -30,8 +30,26 @@ export function Navbar() {
             >
               Services
             </a>
-            <a href="#" className="text-[#006C70] hover:text-[#E6B325] font-medium transition-colors duration-300">
+            <a
+              href="/representatives"
+              className="text-[#006C70] hover:text-[#E6B325] font-medium transition-colors duration-300"
+            >
               Representatives
+            </a>
+            <a
+              href="/documents"
+              className="text-[#006C70] hover:text-[#E6B325] font-medium transition-colors duration-300"
+            >
+              Documents
+            </a>
+            <a
+              href="/report"
+              className="text-[#006C70] hover:text-[#E6B325] font-medium transition-colors duration-300"
+            >
+              Report
+            </a>
+            <a href="/about" className="text-[#006C70] hover:text-[#E6B325] font-medium transition-colors duration-300">
+              About
             </a>
             <a href="#" className="text-[#006C70] hover:text-[#E6B325] font-medium transition-colors duration-300">
               Contact
@@ -63,10 +81,28 @@ export function Navbar() {
                 Services
               </a>
               <a
-                href="#"
+                href="/representatives"
                 className="px-4 py-2 text-[#006C70] hover:bg-[#006C70]/10 rounded-lg transition-colors font-medium"
               >
                 Representatives
+              </a>
+              <a
+                href="/documents"
+                className="px-4 py-2 text-[#006C70] hover:bg-[#006C70]/10 rounded-lg transition-colors font-medium"
+              >
+                Documents
+              </a>
+              <a
+                href="/report"
+                className="px-4 py-2 text-[#006C70] hover:bg-[#006C70]/10 rounded-lg transition-colors font-medium"
+              >
+                Report
+              </a>
+              <a
+                href="/about"
+                className="px-4 py-2 text-[#006C70] hover:bg-[#006C70]/10 rounded-lg transition-colors font-medium"
+              >
+                About
               </a>
               <a
                 href="#"
