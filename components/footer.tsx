@@ -21,7 +21,7 @@ export function Footer() {
           <ul className="space-y-2 font-medium">
             <li className="flex items-center gap-2 text-sm">
               <Phone className="h-4 w-4 text-[#E6B325]" />
-              <span>+232 XX XXX XXXX</span>
+              <span>+232 34859439</span>
             </li>
             <li className="flex items-center gap-2 text-sm">
               <Mail className="h-4 w-4 text-[#E6B325]" />
@@ -57,7 +57,7 @@ export function Footer() {
       </div>
 
       <div className="max-w-6xl mx-auto mt-8 pt-8 border-t border-white/20 text-center text-sm font-medium text-white/80">
-        <p>© 2025 CivicAccess. Built with transparency for Sierra Leone.</p>
+        <p>© 2026 CivicAccess. Built with transparency for Sierra Leone.</p>
       </div>
     </footer>
   )
